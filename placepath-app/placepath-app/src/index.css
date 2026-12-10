@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "./styles/auth.css";
+
+@layer base {
+  :root {
+    --primary: #FF4F87;
+    --primary-hover: #e03b70;
+    --secondary: #E91E63;
+    --bg-light: #FFF8FB;
+    --surface-light: #FFFFFF;
+    --text-dark: #1E1B2E;
+    --text-muted: #6B7280;
+  }
+
+  .dark {
+    --primary: #FF4F87;
+    --primary-hover: #FF6699;
+    --secondary: #F43F5E;
+    --bg-light: #0F0D15;
+    --surface-light: #1A1625;
+    --text-dark: #F3F4F6;
+    --text-muted: #9CA3AF;
+  }
+
+  body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Utilities */
+.bg-placepath-gradient {
+  background: linear-gradient(135deg, #FF4F87 0%, #E91E63 100%);
+}
+
+.bg-placepath-soft-gradient {
+  background: linear-gradient(135deg, #FFF0F6 0%, #FDF2F8 50%, #F5F3FF 100%);
+}
+
+.dark .bg-placepath-soft-gradient {
+  background: linear-gradient(135deg, #1C1221 0%, #170E1C 50%, #141122 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #FF4F87 0%, #E91E63 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 79, 135, 0.15);
+}
+
+.dark .glass-card {
+  background: rgba(26, 22, 37, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 79, 135, 0.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 79, 135, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 79, 135, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 79, 135, 0.6);
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 79, 135, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 79, 135, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
